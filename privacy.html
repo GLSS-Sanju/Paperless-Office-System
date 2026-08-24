@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for Paperless Office System - 100% Client-Side Privacy Guarantee, zero server data collection, and local browser storage.">
+  <title>Privacy Policy - Paperless Office System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">
+</head>
+<body>
+
+  <!-- App Header Navigation -->
+  <header class="app-header">
+    <div class="nav-wrapper">
+      <div class="brand">
+        <span class="brand-logo">🔒</span>
+        <div class="brand-text">
+          <h1>Privacy Policy</h1>
+          <p>Paperless Office System</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-secondary btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+        <a href="index.html" class="btn btn-primary btn-sm">🏠 Back to Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-container" style="max-width: 900px;">
+    
+    <article class="panel-card" style="line-height: 1.8;">
+      
+      <div style="text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--surface-border); margin-bottom: 24px;">
+        <span style="font-size: 3rem;">🌿🔒</span>
+        <h2 style="font-size: 2rem; font-weight: 800; color: var(--text-main); margin-top: 8px;">Privacy Policy & Data Security</h2>
+        <p style="color: var(--text-muted); font-weight: 500;">Effective Date: August 24, 2026</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+
+        <section>
+          <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">1. 100% Client-Side Privacy Guarantee</h3>
+          <p>
+            The <strong>Paperless Office System</strong> is engineered strictly as a client-side web application. None of your document names, text notes, category tags, or uploaded file attachments are ever sent to remote servers, external APIs, or cloud databases. All data remains exclusively inside your browser's local environment.
+          </p>
+        </section>
+
+        <section>
+          <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">2. Zero Data Harvesting & Telemetry</h3>
+          <p>
+            We respect your digital sovereignty. We do not use web trackers, user analytics scripts, advertising pixels, or telemetry logging tools. We do not require accounts, logins, or personal details to use the workspace.
+          </p>
+        </section>
+
+        <section>
+          <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">3. Storage & Data Persistence</h3>
+          <p>
+            Your documents are saved in your browser's <code>localStorage</code> database. You can export your data as a backup <code>.json</code> file at any time using the Export button on the dashboard. You can clear your browser storage or delete individual documents at any time to permanently remove records.
+          </p>
+        </section>
+
+        <section>
+          <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">4. User Rights & Data Ownership</h3>
+          <p>
+            You hold 100% ownership of your digitized notes and files. You have the right to view, modify, export, or erase your data at any time without restriction or server dependencies.
+          </p>
+        </section>
+
+      </div>
+
+      <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--surface-border); text-align: center;">
+        <a href="index.html" class="btn btn-primary" style="padding: 12px 28px;">
+          🌱 Return to Paperless Workspace
+        </a>
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div>
+        <strong>🌿 Paperless Office System</strong> &copy; 2026. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Workspace Dashboard</a>
+        <a href="README.md">Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentTheme = localStorage.getItem("paperless_theme") || "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    const themeBtn = document.getElementById("themeToggleBtn");
+    if (themeBtn) {
+      themeBtn.innerHTML = currentTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      localStorage.setItem("paperless_theme", currentTheme);
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      if (themeBtn) {
+        themeBtn.innerHTML = currentTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+    }
+  </script>
+</body>
+</html>

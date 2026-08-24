@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paperless Office System - Reduce paper usage, save trees, track environmental impact, and manage digital office documents securely in your browser.">
+  <meta name="keywords" content="paperless office, eco document management, digital archive, eco friendly office, green tech">
+  <title>Paperless Office System - Reduce Paper. Save Trees. Work Digitally.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+</head>
+<body>
+
+  <!-- App Header Navigation -->
+  <header class="app-header">
+    <div class="nav-wrapper">
+      <div class="brand">
+        <span class="brand-logo">🌿</span>
+        <div class="brand-text">
+          <h1>Paperless Office</h1>
+          <p>Eco Digital Workspace</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-secondary btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportDataJSON()" title="Export JSON Backup">📦 Export</button>
+        <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;" title="Import JSON Backup">
+          📥 Import <input type="file" id="importJsonInput" accept=".json" onchange="importDataJSON(event)" style="display:none;">
+        </label>
+        <button class="btn btn-primary btn-sm" onclick="openPrivacyModal()">🔒 Privacy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-container">
+
+    <!-- Eco Impact Metrics Banner -->
+    <section class="eco-banner" aria-label="Environmental Savings Metrics">
+      <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+          <h3 id="statDocCount">0</h3>
+          <p>Documents Digitized</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🍃</div>
+        <div class="stat-info">
+          <h3 id="statPagesSaved">0</h3>
+          <p>Paper Sheets Saved</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🌳</div>
+        <div class="stat-info">
+          <h3 id="statTreesSaved">0</h3>
+          <p>Trees Preserved</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">♻️</div>
+        <div class="stat-info">
+          <h3 id="statCo2Avoided">0 kg</h3>
+          <p>CO₂ Offset</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Workspace -->
+    <div class="dashboard-grid">
+
+      <!-- Left Sidebar: Document Creation Form -->
+      <aside class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>➕</span> New Document</h2>
+        </div>
+
+        <form id="docForm">
+          <div class="form-group">
+            <label for="fileName" class="form-label">Document Title *</label>
+            <input type="text" id="fileName" class="form-control" placeholder="e.g. Q4 Financial Audit Report" required>
+          </div>
+
+          <div class="form-group">
+            <label for="fileCategory" class="form-label">Category</label>
+            <select id="fileCategory" class="form-control select-control">
+              <option value="report">📊 Report</option>
+              <option value="invoice">💳 Invoice</option>
+              <option value="contract">📜 Contract</option>
+              <option value="receipt">🧾 Receipt</option>
+              <option value="note">📝 Note</option>
+              <option value="personal">👤 Personal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fileTags" class="form-label">Tags (comma separated)</label>
+            <input type="text" id="fileTags" class="form-control" placeholder="e.g. audit, finance, 2026">
+          </div>
+
+          <div class="form-group">
+            <label for="fileNote" class="form-label">Document Notes / Content *</label>
+            <textarea id="fileNote" class="form-control" placeholder="Enter key document text, summaries, or notes..." required></textarea>
+          </div>
+
+          <!-- Drag and Drop Attachment Upload -->
+          <div class="form-group">
+            <label class="form-label">Attach Digital File (Optional)</label>
+            <div class="drop-zone" id="dropZone">
+              <div class="drop-zone-icon">📁</div>
+              <div class="drop-zone-text">Drag & Drop file here or <strong>browse</strong></div>
+              <div class="drop-zone-hint">Supports Images, PDFs, Text (Max 5MB)</div>
+              <input type="file" id="fileAttachment" accept="image/*,.pdf,.txt,.doc,.docx" style="display:none;">
+            </div>
+            <div id="filePreviewBadge" class="file-preview-badge" style="display:none;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; margin-top:8px;">
+            🌱 Save & Digitize
+          </button>
+        </form>
+      </aside>
+
+      <!-- Right Main Workspace: Document Management -->
+      <section class="panel-card">
+
+        <!-- Toolbar (Search, Filter, Sort) -->
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="form-control" placeholder="Search title, content, or tags...">
+          </div>
+
+          <div class="filter-actions">
+            <select id="sortSelect" class="select-control">
+              <option value="newest">Sort: Newest First</option>
+              <option value="oldest">Sort: Oldest First</option>
+              <option value="title">Sort: Title A-Z</option>
+              <option value="size">Sort: File Size</option>
+            </select>
+
+            <button class="btn btn-secondary btn-icon" onclick="setViewMode('grid')" title="Grid View">📱</button>
+            <button class="btn btn-secondary btn-icon" onclick="setViewMode('list')" title="List View">☰</button>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="category-pills">
+          <button class="pill active" onclick="setCategoryFilter('all', this)">All Documents</button>
+          <button class="pill" onclick="setCategoryFilter('report', this)">Reports</button>
+          <button class="pill" onclick="setCategoryFilter('invoice', this)">Invoices</button>
+          <button class="pill" onclick="setCategoryFilter('contract', this)">Contracts</button>
+          <button class="pill" onclick="setCategoryFilter('receipt', this)">Receipts</button>
+          <button class="pill" onclick="setCategoryFilter('note', this)">Notes</button>
+          <button class="pill" onclick="setCategoryFilter('personal', this)">Personal</button>
+        </div>
+
+        <!-- Documents Container -->
+        <div id="documentContainer" class="document-grid">
+          <!-- Dynamically populated via script.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Interactive Document & Privacy Modal -->
+  <div id="modalOverlay" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Document View</h3>
+        <button class="btn btn-icon" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- Content inserted dynamically -->
+      </div>
+      <div style="text-align:right;">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div>
+        <strong>🌿 Paperless Office System</strong> &copy; 2026. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="openPrivacyModal(); return false;">Privacy Modal</a>
+        <a href="privacy.html">Privacy Policy Page</a>
+        <a href="https://github.com" target="_blank" rel="noopener">Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
