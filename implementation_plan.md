@@ -13,19 +13,19 @@ Enhance the Paperless Office System into a modern, full-featured web application
 
 ### Core Web Application
 
-#### [NEW] [index.html](file:///d:/Paperless%20Office%20System/index.html)
+#### [NEW] [index.html](index.html)
 - Main web application UI with semantic HTML5 structure.
 - Includes header with branding, eco-impact metrics bar, search/filter controls, document upload form with drag-and-drop file attachment support, document grid/list views, interactive preview modals, theme toggle, and footer links to Privacy Policy.
 
-#### [MODIFY] [h1.html](file:///d:/Paperless%20Office%20System/h1.html)
+#### [MODIFY] [h1.html](h1.html)
 - Updated entry point pointing seamlessly to the main application interface so existing links/bookmarks open the upgraded web app.
 
-#### [MODIFY] [style.css](file:///d:/Paperless%20Office%20System/style.css)
+#### [MODIFY] [style.css](style.css)
 - Complete design system upgrade using Vanilla CSS with CSS custom properties (design tokens).
 - Features lush eco-friendly color scheme (forest green, emerald accents, glassmorphism card surfaces, dark/light theme support).
 - Custom typography (Google Fonts Inter), micro-animations for interactions, drag-and-drop visual states, responsive grid/flex layouts, modal styles, and toast notification styling.
 
-#### [MODIFY] [script.js](file:///d:/Paperless%20Office%20System/script.js)
+#### [MODIFY] [script.js](script.js)
 - Upgraded client-side application logic:
   - CRUD operations with LocalStorage persistence.
   - File upload reader (Base64 encoding for document attachments & image/PDF preview).
@@ -38,7 +38,7 @@ Enhance the Paperless Office System into a modern, full-featured web application
 
 ### Documentation & Privacy Policy
 
-#### [NEW] [README.md](file:///d:/Paperless%20Office%20System/README.md)
+#### [NEW] [README.md](README.md)
 - Professional GitHub documentation containing:
   - Project Overview & Environmental Mission.
   - Core Features & Visual Breakdown.
@@ -49,14 +49,14 @@ Enhance the Paperless Office System into a modern, full-featured web application
   - Security & Local Storage Privacy approach.
   - License & Contributing guidelines.
 
-#### [NEW] [PRIVACY_POLICY.md](file:///d:/Paperless%20Office%20System/PRIVACY_POLICY.md)
+#### [NEW] [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 - Formal Privacy Policy covering:
   - Client-Side Privacy Guarantee (Zero server data collection).
   - Local Storage Usage & Data Retention.
   - User Rights (Full control, data export, instant data erasure).
   - Security measures and third-party policy (no tracking scripts or advertising cookies).
 
-#### [NEW] [privacy.html](file:///d:/Paperless%20Office%20System/privacy.html)
+#### [NEW] [privacy.html](privacy.html)
 - Standalone HTML version of the Privacy Policy matching the main app design system for seamless navigation.
 
 ## Verification Plan

@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initTheme();
+  setViewMode(state.viewMode);
   setupEventListeners();
   renderEcoStats();
   renderDocuments();
@@ -89,8 +90,12 @@ function toggleTheme() {
 
 /* --- Storage Persistence --- */
 function saveState() {
-  localStorage.setItem("paperless_docs", JSON.stringify(state.documents));
-  renderEcoStats();
+  try {
+    localStorage.setItem("paperless_docs", JSON.stringify(state.documents));
+    renderEcoStats();
+  } catch (err) {
+    showToast("Storage quota exceeded! Please export and remove old attachments.", "danger");
+  }
 }
 
 /* --- Eco Impact Calculation --- */
@@ -484,6 +489,7 @@ function importDataJSON(e) {
     }
   };
   reader.readAsText(file);
+  e.target.value = "";
 }
 
 /* --- Toast Notifications --- */

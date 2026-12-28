@@ -60,6 +60,6 @@ We may update this Privacy Policy periodically to reflect new features or securi
 
 ## 7. Contact Information
 
-If you have questions regarding this Privacy Policy or privacy practices, please refer to the project documentation in [`README.md`](file:///d:/Paperless%20Office%20System/README.md).
+If you have questions regarding this Privacy Policy or privacy practices, please refer to the project documentation in [`README.md`](README.md).
 
 *Thank you for saving paper and protecting our environment securely! 🌿*
